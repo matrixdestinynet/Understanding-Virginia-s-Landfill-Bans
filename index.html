@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virginia landfill bans · Isle of Wight & Hampton Roads</title>
+    <!-- Inter font (clean, modern, highly readable) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (free) minimal icons for gentle UX -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #e9f0e6;   /* soft Virginia pine / coastal tone */
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            color: #1e3b2c;
+            padding: 2rem 1.2rem;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* main card – clean, elevated */
+        .va-card {
+            max-width: 1150px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 44px;
+            box-shadow: 0 20px 35px -12px rgba(40, 70, 45, 0.14);
+            padding: 3rem 2.8rem;
+            transition: all 0.15s ease;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            color: #2d6a4f;        /* deep green – VA natural */
+            margin-bottom: 0.4rem;
+            border-left: 6px solid #578b7c;  /* coastal blue-green */
+            padding-left: 1.5rem;
+        }
+
+        .subhead {
+            font-size: 1.1rem;
+            color: #4e7b64;
+            margin-bottom: 2.5rem;
+            font-weight: 400;
+            padding-left: 2rem;
+            border-left: 2px solid #b6cfbf;
+        }
+
+        p {
+            margin-bottom: 1.6rem;
+            color: #2a4f39;
+        }
+
+        /* link styling – no blinking, only subtle border & color */
+        a {
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.15s ease;
+            border-bottom: 1px solid transparent;
+        }
+
+        .text-link {
+            color: #3b7a5c;
+            border-bottom: 1px solid #c0d9c5;
+        }
+        .text-link:hover {
+            color: #246349;
+            border-bottom-color: #246349;
+        }
+
+        /* interlink styles – badge-like, minimal */
+        .junk-badge {
+            background: #edf4ec;
+            padding: 0.25rem 1rem 0.25rem 0.7rem;
+            border-radius: 60px;
+            color: #2d6a4f;
+            font-weight: 500;
+            white-space: nowrap;
+            border: 1px solid #bed7be;
+            transition: background 0.15s, border-color 0.15s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .junk-badge i {
+            font-size: 0.9rem;
+            color: #6d9b7c;
+        }
+        .junk-badge:hover {
+            background: #d9ead9;
+            border-color: #4b8f63;
+        }
+
+        .map-badge {
+            display: inline-flex;
+            align-items: center;
+            background: #f0f3ec;
+            border-radius: 60px;
+            padding: 0.25rem 1.1rem 0.25rem 0.7rem;
+            margin: 0 0.1rem;
+            font-size: 0.9rem;
+            border: 1px solid #c4d4bf;
+            transition: 0.12s;
+            white-space: nowrap;
+            color: #2d6a4f;
+        }
+        .map-badge i {
+            margin-right: 6px;
+            font-size: 0.85rem;
+            color: #578b7c;
+        }
+        .map-badge:hover {
+            background: #dfeadc;
+            border-color: #9cbf9c;
+        }
+
+        /* ban category cards */
+        .ban-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 1.8rem;
+            margin: 2.5rem 0 2rem;
+        }
+
+        .ban-card {
+            background: #f9fcf8;
+            border-radius: 34px;
+            padding: 2.2rem 1.8rem;
+            border: 1px solid #deecd6;
+            transition: transform 0.12s, box-shadow 0.15s;
+            box-shadow: 0 6px 12px rgba(40, 70, 30, 0.02);
+        }
+        .ban-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 22px 30px -12px rgba(60, 100, 60, 0.14);
+            border-color: #c6dec2;
+        }
+
+        .ban-icon {
+            font-size: 2.2rem;
+            color: #578b7c;   /* coastal green */
+            margin-bottom: 1.2rem;
+        }
+
+        .ban-card h3 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            color: #2d6a4f;
+        }
+
+        .ban-card p {
+            font-size: 0.98rem;
+            margin-bottom: 1.2rem;
+            color: #3b6b53;
+        }
+
+        .local-channel {
+            background: #ecf4ea;
+            border-radius: 50px;
+            padding: 0.4rem 1.2rem;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            color: #2d6a4f;
+            border: 1px solid #c0d9bc;
+        }
+
+        /* why bans exist + DEQ focus */
+        .why-block {
+            background: #f2f7f1;
+            border-radius: 32px;
+            padding: 2.2rem 2.5rem;
+            margin: 2.5rem 0 2rem;
+            border-left: 6px solid #578b7c;
+        }
+
+        .why-block h2 {
+            font-size: 1.9rem;
+            font-weight: 500;
+            color: #2d6a4f;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 1.2rem;
+        }
+
+        /* Isle of Wight & surrounding channels */
+        .channels-block {
+            background: #f5f7f0;
+            border-radius: 30px;
+            padding: 2rem 2.2rem;
+            margin: 2rem 0;
+        }
+        .channels-block h3 {
+            font-size: 1.8rem;
+            color: #2d6a4f;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .channels-list {
+            list-style: none;
+        }
+        .channels-list li {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+        .channels-list i {
+            color: #578b7c;
+            width: 1.8rem;
+            font-size: 1.2rem;
+            margin-top: 0.2rem;
+        }
+
+        /* footer */
+        .footer-links {
+            border-top: 1px dashed #c9dac2;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            color: #4e7b64;
+            font-size: 0.95rem;
+        }
+        .link-group {
+            display: flex;
+            gap: 0.5rem 1.2rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        @media (max-width: 600px) {
+            .va-card { padding: 2rem 1.5rem; }
+            h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="va-card">
+        <h1>🌿 Understanding Virginia's landfill bans</h1>
+        <div class="subhead">Isle of Wight County · Hampton Roads · VA DEQ regulations</div>
+
+        <!-- intro with required interlinks: Junk removal Hampton roads + map -->
+        <p>
+            <i class="fa-regular fa-leaf" style="color:#578b7c; margin-right:6px;"></i> 
+            The Virginia Department of Environmental Quality (DEQ) bans certain materials from landfills to protect groundwater, reduce methane, and encourage recycling. 
+            Whether you're a homeowner or contractor in Isle of Wight County, knowing these rules avoids fines and helps the Chesapeake Bay watershed. 
+            For professional assistance, <a href="https://bluekoihauling.com/" target="_blank" rel="noopener" class="junk-badge"><i class="fa-regular fa-truck"></i>Junk removal Hampton roads</a> 
+            ensures banned items reach proper facilities. Save our <a href="https://maps.app.goo.gl/6WCF6sNRLMEiLPmZA" target="_blank" rel="noopener" class="map-badge"><i class="fa-regular fa-location-dot"></i> map</a> for drop‑off sites.
+        </p>
+
+        <!-- BANNED ITEMS CATEGORIES (3 main) -->
+        <div class="ban-grid">
+            <!-- Yard waste -->
+            <div class="ban-card">
+                <div class="ban-icon"><i class="fa-regular fa-tree"></i></div>
+                <h3>Yard waste</h3>
+                <p>Grass, leaves, brush, tree limbs — banned from Virginia landfills since the 1990s. Must be composted or mulched.</p>
+                <span class="local-channel"><i class="fa-regular fa-recycle"></i> Isle of Wight: composting at county site</span>
+            </div>
+            <!-- Electronics -->
+            <div class="ban-card">
+                <div class="ban-icon"><i class="fa-regular fa-laptop"></i></div>
+                <h3>Electronics</h3>
+                <p>Computers, monitors, TVs contain lead and mercury. VA DEQ bans them from trash. Must go to certified recyclers.</p>
+                <span class="local-channel"><i class="fa-regular fa-location-dot"></i> Hampton Roads e-cycling centers</span>
+            </div>
+            <!-- Appliances with refrigerants -->
+            <div class="ban-card">
+                <div class="ban-icon"><i class="fa-regular fa-snowflake"></i></div>
+                <h3>Refrigerant appliances</h3>
+                <p>Fridges, AC units, dehumidifiers — coolants damage ozone. EPA/VA law requires recovery before disposal.</p>
+                <span class="local-channel"><i class="fa-regular fa-bolt"></i> Dominion Energy / county pickup</span>
+            </div>
+        </div>
+
+        <!-- WHY BANS EXIST (educational) -->
+        <div class="why-block">
+            <h2><i class="fa-regular fa-circle-question"></i> Why these bans exist</h2>
+            <p><strong>Virginia DEQ regulations (9VAC20-81)</strong> target materials that:</p>
+            <ul style="margin-left: 1.8rem; margin-bottom: 1rem; color: #2e6045;">
+                <li>🌱 generate harmful leachate or explosive methane (yard waste, tires);</li>
+                <li>🌱 contain heavy metals that pollute soil and water (electronics, batteries);</li>
+                <li>🌱 release ozone-depleting substances (refrigerants).</li>
+            </ul>
+            <p>Bans also preserve landfill space and support Virginia’s recycling economy — especially critical in the Chesapeake Bay watershed.</p>
+        </div>
+
+        <!-- Isle of Wight County & surrounding channels -->
+        <div class="channels-block">
+            <h3><i class="fa-regular fa-map"></i> Isle of Wight & Hampton Roads disposal channels</h3>
+            <ul class="channels-list">
+                <li><i class="fa-regular fa-leaf"></i> <strong>Yard waste</strong> — Isle of Wight Convenience Centers (e.g., Mogarts Beach) accept brush and grass for composting. No plastic bags.</li>
+                <li><i class="fa-regular fa-computer"></i> <strong>Electronics</strong> — <strong>Surry County Transfer Station</strong> and <strong>Best Buy / Staples</strong> in Hampton Roads offer recycling. Some charge for TVs.</li>
+                <li><i class="fa-regular fa-snowflake"></i> <strong>Refrigerant appliances</strong> — <strong>Waste Management Suffolk</strong> and <strong>Isle of Wight County</strong> require certified removal. Call ahead for freon recovery.</li>
+                <li><i class="fa-regular fa-truck"></i> <strong>Contractor loads</strong> — Mixed construction debris? <a href="https://bluekoihauling.com/" target="_blank" rel="noopener" class="junk-badge"><i class="fa-regular fa-truck"></i>Junk removal Hampton roads</a> sorts recyclables on‑site.</li>
+            </ul>
+        </div>
+
+        <!-- additional resource: tires & used oil (common in VA) -->
+        <div style="background: #f1f6ed; border-radius: 26px; padding: 1.5rem 2rem; margin: 2rem 0;">
+            <h4 style="display: flex; gap:10px; color:#2d6a4f; margin-bottom:0.8rem;"><i class="fa-regular fa-tire"></i> Also banned: whole tires & used oil</h4>
+            <p>Virginia prohibits whole tires from landfills (must be shredded or recycled). Many auto shops accept used oil. Check with <strong>Isle of Wight Public Works</strong> for tire amnesty days.</p>
+        </div>
+
+        <!-- map interlink second mention + encouragement -->
+        <p style="background: #e6f0e4; padding: 1rem 1.8rem; border-radius: 60px;">
+            <i class="fa-regular fa-location-dot" style="color:#2d6a4f;"></i> 
+            For a complete list of drop‑off locations in Isle of Wight, Surry, and Suffolk, bookmark our <a href="https://maps.app.goo.gl/6WCF6sNRLMEiLPmZA" target="_blank" rel="noopener" class="map-badge"><i class="fa-regular fa-map"></i> map</a>. Updated with DEQ‑certified recyclers.
+        </p>
+
+        <!-- footer links (both required interlinks) -->
+        <div class="footer-links">
+            <span><i class="fa-regular fa-flag"></i> VA DEQ · isle of wight · hampton roads</span>
+            <div class="link-group">
+                <a href="https://bluekoihauling.com/" target="_blank" rel="noopener" class="junk-badge"><i class="fa-regular fa-truck"></i>Junk removal Hampton roads</a>
+                <a href="https://maps.app.goo.gl/6WCF6sNRLMEiLPmZA" target="_blank" rel="noopener" class="map-badge"><i class="fa-regular fa-map"></i> map</a>
+            </div>
+        </div>
+
+        <!-- no blinking animations – only hover transitions with 0.12–0.15s -->
+    </div>
+</body>
+</html>
